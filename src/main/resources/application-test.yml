@@ -1,0 +1,17 @@
+scheduler:
+  transfer:
+    cron: "0 */1 * * * *"  # Каждую минуту для тестов
+    enabled: true
+  initial-delay-ms: 1000   # 1 секунда для тестов
+
+services:
+  data:
+    url: "http://localhost:8081/api/events"
+    timeout: 2000
+  report:
+    url: "http://localhost:8082/api/events/batch"
+    timeout: 2000
+
+logging:
+  level:
+    ru.fedotov.schedule_service: DEBUG

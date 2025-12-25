@@ -1,0 +1,29 @@
+server:
+  port: 8085
+
+# Конфигурация для локального запуска
+services:
+  data:
+    url: "http://localhost:8083/api/events"
+    health-url: "http://localhost:8083/actuator/health"
+    timeout: 5000
+  report:
+    url: "http://localhost:8084/events"  # POST endpoint для отправки событий
+    health-url: "http://localhost:8084/events/health"  # GET endpoint для проверки
+    timeout: 10000
+
+# Конфигурация планировщика
+scheduler:
+  transfer:
+    cron: "*/30 * * * * ?"  # каждые 30 секунд
+    enabled: true
+  initial-delay-ms: 5000  # 5 секунд задержки при старте
+  max-retries: 3
+  retry-delay-ms: 5000
+
+# Логирование
+logging:
+  level:
+    ru.fedotov.schedule_service: DEBUG
+    org.springframework.scheduling: DEBUG
+    org.springframework.web.client: DEBUG
